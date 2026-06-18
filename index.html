@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Politique de confidentialité — LightSuspend</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      line-height: 1.6;
+      color: #1f1f1f;
+    }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; margin-top: 2rem; }
+    code { background: #f1f1f1; padding: 0.1rem 0.35rem; border-radius: 3px; }
+    footer { margin-top: 3rem; font-size: 0.85rem; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Politique de confidentialité — LightSuspend</h1>
+  <p><em>Dernière mise à jour : 18 juin 2026</em></p>
+
+  <p>
+    LightSuspend est une extension Chrome qui suspend automatiquement les
+    onglets inactifs pour libérer de la mémoire et du CPU. Cette politique
+    décrit précisément quelles données l'extension traite, où elles sont
+    stockées, et confirme qu'aucune donnée n'est transmise à l'éditeur de
+    l'extension ni à un tiers.
+  </p>
+
+  <h2>Aucune collecte distante</h2>
+  <p>
+    LightSuspend ne dispose d'aucun serveur, ne fait aucun appel réseau, et
+    n'intègre aucun outil d'analyse, de publicité ou de suivi (« tracker »).
+    Aucune donnée n'est envoyée à l'éditeur de l'extension ou à un tiers,
+    sous quelque forme que ce soit.
+  </p>
+
+  <h2>Données traitées et lieu de stockage</h2>
+  <p>Toutes les données de l'extension restent exclusivement sur votre appareil (ou dans votre compte Chrome si la synchronisation est activée), via les API <code>chrome.storage</code> :</p>
+  <ul>
+    <li>
+      <strong>Préférences utilisateur</strong> (délai d'inactivité, domaines
+      en liste blanche, options de suspension) — stockées via
+      <code>chrome.storage.sync</code>, donc synchronisées entre vos
+      appareils par votre compte Chrome si vous l'avez activé, comme tout
+      autre réglage d'extension. Ces données ne passent jamais par un
+      serveur appartenant à l'éditeur de LightSuspend.
+    </li>
+    <li>
+      <strong>État des onglets suspendus</strong> (liste des onglets
+      suspendus, horodatage de dernière activité par onglet, et — pour les
+      URL très longues — une correspondance locale entre un identifiant
+      court et l'URL/titre d'origine) — stockées via
+      <code>chrome.storage.local</code>, donc uniquement sur l'appareil en
+      cours d'utilisation.
+    </li>
+  </ul>
+  <p>
+    Ces données ne contiennent que ce qui est nécessaire au fonctionnement
+    de l'extension : reconnaître quels onglets sont suspendus, retrouver
+    leur page d'origine, et décider quand un onglet doit être suspendu.
+  </p>
+
+  <h2>Permissions demandées</h2>
+  <ul>
+    <li><code>storage</code> — nécessaire pour enregistrer vos préférences et l'état des onglets suspendus, comme décrit ci-dessus.</li>
+    <li><code>tabs</code> — nécessaire pour détecter l'inactivité d'un onglet et le suspendre/restaurer (changer son URL).</li>
+    <li><code>alarms</code> — nécessaire pour vérifier périodiquement les onglets inactifs.</li>
+    <li>
+      <code>scripting</code> et l'accès optionnel à toutes les pages
+      (<code>&lt;all_urls&gt;</code>) — <strong>permission optionnelle</strong>,
+      désactivée par défaut. Si vous l'accordez, elle est utilisée
+      uniquement pour vérifier si vous êtes en train de remplir un
+      formulaire avant de suspendre un onglet, afin d'éviter de perdre une
+      saisie en cours. Aucun contenu de page n'est lu, collecté ou transmis
+      au-delà de cette vérification ponctuelle.
+    </li>
+  </ul>
+
+  <h2>Conservation et suppression des données</h2>
+  <p>
+    Les données sont supprimées automatiquement au fur et à mesure
+    (fermeture d'un onglet, restauration d'un onglet suspendu) et
+    intégralement effacées lorsque vous désinstallez l'extension, conformément
+    au comportement standard de <code>chrome.storage</code>.
+  </p>
+
+  <h2>Modifications de cette politique</h2>
+  <p>
+    Cette politique peut être mise à jour si les fonctionnalités de
+    l'extension évoluent. La date de dernière mise à jour est indiquée en
+    haut de cette page.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Pour toute question concernant cette politique de confidentialité :
+    <a href="mailto:lightsuspendsupport@gmail.com">lightsuspendsupport@gmail.com</a>.
+  </p>
+
+  <footer>LightSuspend — extension Chrome 100% locale, sans tracker.</footer>
+</body>
+</html>
